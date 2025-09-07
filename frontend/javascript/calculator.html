@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <!--create add and sub function with two input fields and show 
+    the result in p tag make two javascript functions  -->
+
+    <input type="number" id="num1" placeholder="Enter first number">
+    <input type="number" id="num2" placeholder="Enter second number">
+    <button onclick="add()">Add</button>
+    <button onclick="sub()">Sub</button>
+    <p id="result">Result will be shown here</p>
+
+    <script>
+        function add() {
+            var n1 = parseFloat(document.getElementById("num1").value);
+            var n2 = parseFloat(document.getElementById("num2").value);
+            var sum = n1 + n2;
+            document.getElementById("result").innerHTML = "Sum: " + sum;
+        }
+
+        function sub() {
+            var n1 = parseFloat(document.getElementById("num1").value);
+            var n2 = parseFloat(document.getElementById("num2").value);
+            var difference = n1 - n2;
+            document.getElementById("result").innerHTML = "Difference: " + difference;
+        }
+
+    </script>
+</body>
+
+</html>

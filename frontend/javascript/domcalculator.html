@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <form>
+        <input type="text" id="num1" placeholder="Enter first number">
+        <input type="text" id="num2" placeholder="Enter second number">
+        <button type="button" onclick="calculate()">Calculate Sum</button>
+        <p id="result"></p>
+
+
+    </form>
+
+    <script>
+        function calculate() {
+            let number1 = parseInt(document.getElementById('num1').value);
+            let number2 = parseInt(document.getElementById('num2').value);
+            let sum = number1 + number2;
+            document.getElementById('result').innerText = 'Sum: ' + sum;
+        }
+    </script>
+
+</body>
+
+</html>

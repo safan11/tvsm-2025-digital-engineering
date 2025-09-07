@@ -1,0 +1,95 @@
+<!-- test_calculator.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Calculator Tests</title>
+    <style>
+        body { font-family: Arial, sans-serif; }
+        .pass { color: green; }
+        .fail { color: red; }
+    </style>
+</head>
+<body>
+    <h1>Calculator Unit Tests</h1>
+    <ul id="test-results"></ul>
+    <iframe id="calc-frame" src="calculator.html" style="display:none;"></iframe>
+    <script>
+        function assertEquals(actual, expected, testName) {
+            const results = document.getElementById('test-results');
+            const li = document.createElement('li');
+            if (actual === expected) {
+                li.textContent = `✔️ ${testName}`;
+                li.className = 'pass';
+            } else {
+                li.textContent = `❌ ${testName} (Expected: "${expected}", Got: "${actual}")`;
+                li.className = 'fail';
+            }
+            results.appendChild(li);
+        }
+
+        function runTests() {
+            const frame = document.getElementById('calc-frame');
+            const doc = frame.contentDocument || frame.contentWindow.document;
+
+            // Helper to set inputs and click button
+            function setInputsAndClick(n1, n2, btnText) {
+                doc.getElementById('num1').value = n1;
+                doc.getElementById('num2').value = n2;
+                const btns = doc.getElementsByTagName('button');
+                for (let btn of btns) {
+                    if (btn.textContent === btnText) {
+                        btn.click();
+                        break;
+                    }
+                }
+            }
+
+            // Test 1: Add positive integers
+            setInputsAndClick(2, 3, 'Add');
+            assertEquals(doc.getElementById('result').innerText, 'Sum: 5', 'Add 2 + 3');
+
+            // Test 2: Subtract positive integers
+            setInputsAndClick(5, 2, 'Sub');
+            assertEquals(doc.getElementById('result').innerText, 'Difference: 3', 'Subtract 5 - 2');
+
+            // Test 3: Add decimals
+            setInputsAndClick(2.5, 3.1, 'Add');
+            assertEquals(doc.getElementById('result').innerText, 'Sum: 5.6', 'Add 2.5 + 3.1');
+
+            // Test 4: Subtract decimals
+            setInputsAndClick(5.5, 2.2, 'Sub');
+            assertEquals(doc.getElementById('result').innerText, 'Difference: 3.3', 'Subtract 5.5 - 2.2');
+
+            // Test 5: Add negative numbers
+            setInputsAndClick(-2, -3, 'Add');
+            assertEquals(doc.getElementById('result').innerText, 'Sum: -5', 'Add -2 + -3');
+
+            // Test 6: Subtract negative numbers
+            setInputsAndClick(-5, -2, 'Sub');
+            assertEquals(doc.getElementById('result').innerText, 'Difference: -3', 'Subtract -5 - -2');
+
+            // Test 7: Empty input
+            setInputsAndClick('', '', 'Add');
+            assertEquals(doc.getElementById('result').innerText, 'Sum: NaN', 'Add empty inputs');
+
+            // Test 8: Non-numeric input
+            setInputsAndClick('a', 'b', 'Add');
+            assertEquals(doc.getElementById('result').innerText, 'Sum: NaN', 'Add non-numeric inputs');
+
+            // Test 9: One input empty
+            setInputsAndClick('5', '', 'Add');
+            assertEquals(doc.getElementById('result').innerText, 'Sum: NaN', 'Add one input empty');
+
+            // Test 10: Subtract with one input empty
+            setInputsAndClick('', '5', 'Sub');
+            assertEquals(doc.getElementById('result').innerText, 'Difference: NaN', 'Subtract one input empty');
+        }
+
+        // Wait for iframe to load before running tests
+        document.getElementById('calc-frame').addEventListener('load', function() {
+            setTimeout(runTests, 200); // Wait a bit for DOM to be ready
+        });
+    </script>
+</body>
+</html>

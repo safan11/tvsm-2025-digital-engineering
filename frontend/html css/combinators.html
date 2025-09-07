@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>CSS Combinator Example</title>
+    <style>
+        /* Descendant selector - selects all <span> inside <div> */
+        div span {
+            color: red;
+        }
+
+        /* Child selector - selects ONLY direct children <p> of <div> */
+        div>p {
+            background: yellow;
+        }
+
+        /* Adjacent sibling selector - selects <p> immediately after <h1> */
+        h1+p {
+            font-weight: bold;
+        }
+
+        /* General sibling selector - selects ALL <p> after <h1> */
+        h1~p {
+            color: gray;
+        }
+    </style>
+</head>
+
+<body>
+    <span>this is also span</span>
+    <div>
+        <h2>Inside Div</h2>
+        <p>This is a direct child paragraph of div ✅</p>
+        <span>This span is inside div (red text)</span>
+        <section>
+            <p>
+                This is a paragraph inside section (not direct child, no yellow)
+                <span>But this span is inside div → red</span>
+            </p>
+        </section>
+    </div>
+
+    <h1>Heading H1</h1>
+    <p>This paragraph comes immediately after h1 (bold + gray)</p>
+    <p>This paragraph is also after h1 (only gray)</p>
+    <p>Another paragraph after h1 (also gray)</p>
+</body>
+
+</html>

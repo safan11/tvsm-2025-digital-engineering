@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1>History Object</h1>
+
+    <button onclick="goBack()">Go Back</button>
+    <button onclick="goForward()">Go Forward</button>
+    <button onclick="goTo()">Go To Example.com</button>
+    <button onclick="reloadPage()">Reload Page</button>
+
+    </br>
+    <a href="a.html">Go to A Page</a>
+
+    <a href="b.html">Go to B Page</a>
+
+
+    <script>
+        function goBack() {
+            history.back();
+        }
+
+        function goForward() {
+            history.forward();
+        }
+
+        function goTo() {
+            history.go(1); // Change the number to navigate to a specific page in history
+        }
+
+        function reloadPage() {
+            location.reload();
+        }
+    </script>
+</body>
+
+</html>

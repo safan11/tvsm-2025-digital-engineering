@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body style="background-color: green;">
+    <!-- apply a green background color to this page      -->
+
+    <p style="background-color: yellow;" id="p">Welcome To TVS motor</p>
+
+    <img src="logo.png" id="img1" alt="missing image" width="100px" height="100px">
+
+
+    <button onclick="changeHtmlContent()">change Html content</button>
+    <button onclick="changeHtmlAttributeValue()">change Html Attribute value</button>
+    <button onclick="changeCssStyle()">change Css Style</button>
+    <button onclick="hideElement()">hide Element</button>
+
+
+    <script>
+
+        function changeHtmlContent() {
+            document.getElementById("p").innerHTML = "Welcome To TVS Motor Company";
+        }
+
+        function changeHtmlAttributeValue() {
+            document.getElementById("img1").src = "screenshot1.png";
+        }
+
+        function changeCssStyle() {
+            document.getElementById("p").style.color = "red";
+            document.getElementById("p").style.fontSize = "30px";
+            document.getElementById("p").style.fontWeight = "bold";
+        }
+
+        function hideElement() {
+            document.getElementById("p").style.display = "none";
+        }
+
+    </script>
+
+</body>
+
+</html>

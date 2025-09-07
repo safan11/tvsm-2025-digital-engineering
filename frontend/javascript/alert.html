@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+
+    <button onclick="callalert()">call alert window</button>
+    <button onclick="callconfirm()">call confirm window</button>
+    <button onclick="callprompt()">call prompt window</button>
+    <button onclick="callopenwindow()">open window</button>
+    <button onclick="callclosewindow()">close window</button>
+
+
+
+
+
+
+    <script>
+
+        function callalert() {
+            alert("This is an alert window");
+        }
+
+
+        function callconfirm() {
+            let result = confirm("Are you sure you want to delete?");
+            if (result) {
+                alert("Deleted successfully");
+            } else {
+                alert("Delete cancelled");
+            }
+        }
+
+        function callprompt() {
+            let name = prompt("Please enter your name:");
+            if (name) {
+                alert("Hello, " + name + "!");
+            } else {
+                alert("You didn't enter a name.");
+            }
+        }
+
+
+        function callopenwindow() {
+            window.open("https://www.google.com", "_blank", "width=800,height=600");
+        }
+
+        function callclosewindow() {
+            window.close();
+        }
+
+    </script>
+
+</body>
+
+</html>

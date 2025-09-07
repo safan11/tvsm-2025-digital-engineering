@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Animated Portfolio</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f8f9fa;
+            scroll-behavior: smooth;
+            transition: background 0.5s, color 0.5s;
+        }
+
+        .navbar {
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(135deg, #0d6efd, #6610f2, #20c997);
+            background-size: 400% 400%;
+            animation: gradientBG 12s ease infinite;
+            color: white;
+            padding: 80px 20px;
+        }
+
+        @keyframes gradientBG {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+        }
+
+        .social-icons a {
+            color: white;
+            font-size: 1.6rem;
+            margin: 0 12px;
+            transition: transform 0.3s;
+        }
+
+        .social-icons a:hover {
+            transform: scale(1.2);
+            color: #ffc107;
+        }
+
+        .section-title {
+            font-weight: 700;
+            margin-bottom: 40px;
+            text-align: center;
+            color: #333;
+        }
+
+        .progress-bar {
+            width: 0;
+            transition: width 2s ease;
+        }
+
+        .card {
+            border: none;
+            overflow: hidden;
+            transform-style: preserve-3d;
+            transition: transform 0.4s;
+        }
+
+        .card:hover {
+            transform: rotateY(8deg) rotateX(8deg) scale(1.03);
+        }
+
+        footer {
+            background: #212529;
+            color: #bbb;
+            padding: 20px 0;
+        }
+
+        footer a {
+            color: #fff;
+            margin: 0 10px;
+            font-size: 1.3rem;
+            transition: 0.3s;
+        }
+
+        footer a:hover {
+            color: #0d6efd;
+        }
+
+        /* Dark mode */
+        body.dark-mode {
+            background: #121212;
+            color: #f1f1f1;
+        }
+
+        body.dark-mode .navbar {
+            background: #1e1e1e !important;
+        }
+
+        body.dark-mode .section-title {
+            color: #fff;
+        }
+
+        body.dark-mode footer {
+            background: #1e1e1e;
+            color: #999;
+        }
+
+        .dark-toggle {
+            cursor: pointer;
+            font-size: 1.4rem;
+            margin-left: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">⚡ MyPortfolio</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                    <li class="nav-item"><span id="darkToggle" class="dark-toggle text-white bi bi-moon"></span></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section id="home" class="hero">
+        <div>
+            <h1>Hello, I'm <span id="typed-name"></span></h1>
+            <p><span id="typed-role"></span></p>
+            <div class="social-icons mt-4">
+                <a href="#"><i class="bi bi-github"></i></a>
+                <a href="#"><i class="bi bi-linkedin"></i></a>
+                <a href="#"><i class="bi bi-twitter"></i></a>
+                <a href="#"><i class="bi bi-envelope"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="py-5" data-aos="fade-up">
+        <div class="container text-center">
+            <h2 class="section-title">About Me</h2>
+            <p>I am a passionate full-stack developer with expertise in frontend, backend, DevOps, databases, and AI
+                tools. I love building interactive web apps, automating deployments, and solving real-world problems
+                using cutting-edge technologies.</p>
+        </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="bg-light py-5" data-aos="fade-right">
+        <div class="container">
+            <h2 class="section-title">Skills</h2>
+            <div class="progress mb-3">
+                <div class="progress-bar bg-success" data-skill="95%">HTML</div>
+            </div>
+            <div class="progress mb-3">
+                <div class="progress-bar bg-info" data-skill="90%">CSS</div>
+            </div>
+            <div class="progress mb-3">
+                <div class="progress-bar bg-warning text-dark" data-skill="85%">JavaScript</div>
+            </div>
+            <div class="progress mb-3">
+                <div class="progress-bar bg-primary" data-skill="80%">React</div>
+            </div>
+            <div class="progress mb-3">
+                <div class="progress-bar bg-danger" data-skill="75%">Node.js</div>
+            </div>
+            <div class="progress mb-3">
+                <div class="progress-bar bg-dark" data-skill="70%">DevOps & Cloud</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="py-5" data-aos="zoom-in">
+        <div class="container">
+            <h2 class="section-title">Projects</h2>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="card shadow">
+                        <img src="https://via.placeholder.com/400x250" class="card-img-top" alt="Project">
+                        <div class="card-body">
+                            <h5 class="card-title">Project One</h5>
+                            <p class="card-text">Interactive e-commerce platform with payment integration.</p>
+                            <a href="#" class="btn btn-primary btn-sm">View</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card shadow">
+                        <img src="https://via.placeholder.com/400x250" class="card-img-top" alt="Project">
+                        <div class="card-body">
+                            <h5 class="card-title">Project Two</h5>
+                            <p class="card-text">Automated CI/CD pipeline using Docker & Kubernetes.</p>
+                            <a href="#" class="btn btn-primary btn-sm">View</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card shadow">
+                        <img src="https://via.placeholder.com/400x250" class="card-img-top" alt="Project">
+                        <div class="card-body">
+                            <h5 class="card-title">Project Three</h5>
+                            <p class="card-text">AI chatbot integrated with OpenAI APIs.</p>
+                            <a href="#" class="btn btn-primary btn-sm">View</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="bg-light py-5" data-aos="fade-up">
+        <div class="container text-center">
+            <h2 class="section-title">Contact</h2>
+            <p>Email: <a href="mailto:example@mail.com">example@mail.com</a></p>
+            <p>Phone: +123456789</p>
+            <div>
+                <a href="#"><i class="bi bi-github"></i></a>
+                <a href="#"><i class="bi bi-linkedin"></i></a>
+                <a href="#"><i class="bi bi-twitter"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-center">
+        <p>&copy; 2025 MyPortfolio. All rights reserved.</p>
+    </footer>
+
+    <!-- JS Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+    <script>
+        // Typed.js
+        new Typed("#typed-name", {
+            strings: ["adeeb", "safan", "amira"],
+            typeSpeed: 1,
+            backSpeed: 1,
+            loop: true
+        });
+        new Typed("#typed-role", {
+            strings: ["Building Scalable Apps", "Designing Cloud Solutions", "Automating Deployments"],
+            typeSpeed: 60,
+            backSpeed: 30,
+            loop: true
+        });
+
+        // Animate skills when visible
+        const skillsSection = document.querySelector("#skills");
+        const progressBars = document.querySelectorAll(".progress-bar");
+        function animateSkills() {
+            progressBars.forEach(bar => {
+                bar.style.width = bar.getAttribute("data-skill");
+            });
+        }
+        window.addEventListener("scroll", () => {
+            const sectionPos = skillsSection.getBoundingClientRect().top;
+            if (sectionPos < window.innerHeight - 100) animateSkills();
+        });
+
+        // GSAP Animations
+        gsap.from(".navbar", { y: -80, opacity: 0, duration: 1 });
+        gsap.from(".hero h1", { opacity: 0, y: 30, duration: 1, delay: 0.5 });
+        gsap.from(".hero p", { opacity: 0, y: 30, duration: 1, delay: 0.8 });
+
+        // AOS
+        AOS.init({ duration: 1000, once: true });
+
+        // Dark mode toggle
+        const toggle = document.getElementById("darkToggle");
+        toggle.addEventListener("click", () => {
+            document.body.classList.toggle("dark-mode");
+            toggle.classList.toggle("bi-moon");
+            toggle.classList.toggle("bi-brightness-high");
+        });
+    </script>
+</body>
+
+</html>
+
+
