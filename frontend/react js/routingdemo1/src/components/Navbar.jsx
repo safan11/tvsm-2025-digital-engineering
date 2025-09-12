@@ -8,6 +8,7 @@ const Navbar = () => {
             <Link to="/">Home</Link> {" | "}
             <Link to="/aboutus">About Us</Link> {" | "}
             <Link to="/contactus">Contact Us</Link> {" |"}
+
         </nav>
 
     )
